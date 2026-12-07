@@ -1,0 +1,15 @@
+{
+ "slug": "kkalkkeumi-hugent",
+ "files": [
+  "feed.xml",
+  "images/flyer-web.jpg",
+  "images/flyer.jpg",
+  "images/model-3.jpg",
+  "images/model-nova.jpg",
+  "images/model-palette.jpg",
+  "index.html",
+  "llms.txt",
+  "robots.txt",
+  "sitemap.xml"
+ ]
+}
