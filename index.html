@@ -311,6 +311,13 @@ details.qa summary:before{content:"Q";color:var(--or);font-weight:900;margin-rig
 details.qa p{margin:12px 0 16px;color:var(--ink2)}
 footer{background:#1a110a;color:#cdb8a5;padding:30px 0 100px;font-size:14px}footer b{color:#fff}footer a{color:#f3c98f;margin-right:14px}
 footer .src{margin-top:12px;font-size:12.5px;color:#9b8673}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.rph{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;background:#f4ece2}.rph figure{margin:0;position:relative}
+.rph img{width:100%;aspect-ratio:4/3;max-height:300px;object-fit:cover;display:block;background:#efe5d8}
+.rph figcaption{position:absolute;left:8px;top:8px;background:rgba(36,23,13,.78);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px}
+.rtx{padding:14px 16px}.rtx b{display:block;font-size:16.5px}.rtx small{color:var(--mut)}.rtx p{margin:6px 0 0;color:var(--ink2);font-size:14.5px}
+.smsbtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;border:1px solid rgba(233,182,91,.6);color:#fff;border-radius:999px;padding:9px 16px;font-weight:800;text-decoration:none}
 .callbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}
 .callbar a{display:flex;justify-content:center;align-items:center;gap:8px;background:var(--or);color:#fff;border-radius:16px;padding:15px;font-weight:900;font-size:17px;text-decoration:none;box-shadow:0 12px 28px -10px rgba(0,0,0,.5)}
 @media(max-width:820px){.hero .wrap,.dark .wrap{grid-template-columns:1fr}.g3{grid-template-columns:1fr}.strip .wrap{grid-template-columns:1fr 1fr}
@@ -390,6 +397,12 @@ footer .src{margin-top:12px;font-size:12.5px;color:#9b8673}
 <ul class="area"><li class="home">거점 · 광주광역시 서구 화정동</li><li>광주 동구</li><li>광주 서구</li><li>광주 남구</li><li>광주 북구</li><li>광주 광산구</li><li>전남 나주</li><li>전남 화순</li><li>전남 여수</li><li>전남 순천</li><li>전남 광양</li></ul>
 </div></section>
 
+<section class="blk" id="recent" hidden><div class="wrap">
+<div class="kick">RECENT</div><h2>최근 <em>설치 현장</em></h2>
+<p class="desc">깔끄미홈케어가 직접 올린 최근 설치 사진입니다. 손님께 말씀드리고, 얼굴·호수가 보이지 않는 사진만 올립니다.</p>
+<div class="rgrid"></div>
+</div></section>
+
 <section class="blk models flyer"><div class="wrap">
 <div class="kick">FLYER</div><h2>전단지로 보기</h2><p class="desc">누르면 크게 열립니다. 저장해서 이웃·가족에게 보내셔도 됩니다.</p>
 <a href="images/flyer.jpg" target="_blank" rel="noopener"><img src="images/flyer-web.jpg" alt="깔끄미홈케어 휴젠뜨 전문 시공 전단지" width="1240" height="1754" loading="lazy"></a>
@@ -408,5 +421,20 @@ footer .src{margin-top:12px;font-size:12.5px;color:#9b8673}
 <div class="src">정보 확인: 2026년 12월. 가격·방문 가능 지역은 현장 상황에 따라 달라질 수 있습니다. 힘펠·휴젠뜨는 힘펠(주)의 상표이며, 깔끄미홈케어는 휴젠뜨 설치를 하는 업체입니다.</div>
 </div></footer>
 <div class="callbar"><a href="tel:050446414124">📞 전화 상담 0504-4641-4124</a></div>
+<script>
+(function(){var A="https://bizcare.ilgamjangteo.workers.dev",C="a331f12373",P="hugent";
+function hit(k){try{fetch(A+"/pub/hit?c="+C+"&k="+k+"&p="+P,{mode:"no-cors",keepalive:true})}catch(x){}}
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href^='tel:'],a[href^='sms:']");if(a)hit(a.getAttribute("href").indexOf("sms:")===0?"sms":"tel")});
+var box=document.getElementById("recent");if(!box||!window.fetch)return;
+fetch(A+"/pub/posts?c="+C+"&q="+encodeURIComponent("휴젠,환풍기")).then(function(r){return r.json()}).then(function(list){
+if(!list.length)return;var g=box.querySelector(".rgrid");
+list.forEach(function(p){var el=document.createElement("article");el.className="rcard";var ph=document.createElement("div");ph.className="rph";
+for(var i=0;i<Math.min(p.n,2);i++){(function(i){var f=document.createElement("figure"),im=document.createElement("img"),cap=document.createElement("figcaption");
+im.alt=[p.dong,p.job,p.stages[i]||"","사진"].filter(Boolean).join(" ");im.loading="lazy";cap.textContent=p.stages[i]||"";f.appendChild(im);if(p.stages[i])f.appendChild(cap);ph.appendChild(f);
+fetch(A+"/pub/photo?c="+C+"&p="+p.id+"&i="+i).then(function(r){return r.text()}).then(function(d){if(d.indexOf("data:image/jpeg")===0)im.src=d})})(i)}
+var t=document.createElement("div");t.className="rtx";var h=document.createElement("b");h.textContent=[p.dong,p.job].filter(Boolean).join(" · ");
+var d=document.createElement("small");d.textContent=p.date.slice(0,4)+"."+p.date.slice(5,7)+"."+p.date.slice(8)+(p.unit?" · "+p.unit:"");t.appendChild(h);t.appendChild(d);
+if(p.note){var n=document.createElement("p");n.textContent=p.note;t.appendChild(n)}el.appendChild(ph);el.appendChild(t);g.appendChild(el)});box.hidden=false}).catch(function(){})})();
+</script>
 </body>
 </html>
